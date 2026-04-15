@@ -1,0 +1,137 @@
+// CSS变量
+:root {
+  --tabbar-height: 50px;
+  --safe-bottom: constant(safe-area-inset-bottom);
+  --safe-bottom: env(safe-area-inset-bottom);
+  --primary: #1989fa;
+  --success: #07c160;
+  --danger: #ee0a24;
+  --warning: #ff976a;
+  --text-primary: #333;
+  --text-secondary: #666;
+  --text-placeholder: #999;
+  --bg-page: #f5f5f5;
+  --bg-card: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+// 页面容器
+.page-container {
+  min-height: 100vh;
+  padding-bottom: calc(var(--tabbar-height) + var(--safe-bottom));
+}
+
+// 页面标题栏
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, var(--primary), var(--success));
+  color: #fff;
+  padding: 16px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+// 卡片样式
+.card {
+  margin: 12px;
+  background: var(--bg-card);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+// 金额样式
+.amount {
+  color: #ff6034;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+// 状态标签
+.status-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &--pending { background: #fff7e6; color: #fa8c16; }
+  &--approved { background: #f6ffed; color: #52c41a; }
+  &--rejected { background: #fff1f0; color: #f5222d; }
+  &--cancelled { background: #f5f5f5; color: #999; }
+}
+
+// 紧急程度
+.urgency-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-left: 8px;
+
+  &--normal { background: #e6f7ff; color: #1890ff; }
+  &--urgent { background: #fff7e6; color: #fa8c16; }
+  &--critical { background: #fff1f0; color: #f5222d; }
+}
+
+// 空状态
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-placeholder);
+
+  &__icon { font-size: 48px; margin-bottom: 16px; }
+  &__text { font-size: 14px; }
+}
+
+// 安全区域底部
+.safe-area-bottom {
+  padding-bottom: var(--safe-bottom);
+}
+
+// ========== 响应式断点 ==========
+
+// 小屏手机（< 375px）
+@media screen and (max-width: 374px) {
+  html { font-size: 13px; }
+  .card { margin: 8px; padding: 12px; }
+  .page-header { padding: 12px; font-size: 16px; }
+}
+
+// 大屏手机/平板（>= 768px）
+@media screen and (min-width: 768px) {
+  .page-container {
+    max-width: 480px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+  }
+}
